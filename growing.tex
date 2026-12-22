@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,75,118}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Bounded energy does not make local spectra sufficient},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, entanglement, marginal spectra, Chebyshev approximation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{I}
+\newcommand{\Soo}{S_{\rm vN}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{\vspace{-2.2em}Bounded energy does not make\\local spectra sufficient}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\begin{abstract}
+Even a growing collection of exact marginal spectra can miss a positive fraction of the entanglement of a pure Gaussian state. For every occupation ceiling $E>0$ and every integer $k\ge2$, we give two connected systems satisfying the ceiling at each oscillator. All reductions to at most $k$ oscillators have the same spectra in the two systems. A half singled out by the one-site spectra has both von Neumann and R\'enyi-2 entropy gaps of at least $c_E N$, where $c_E>0$ is independent of $k$ and the system size $N$. Lean verifies the underlying existence theorem at one fixed energy ceiling.
+
+The construction converts the parity of a fixed-space dimension over $\F_{11}$ into an entropy gap. A product of independent group elements lets us retain almost all basis vectors while making the determinant sign invisible on every small set. Under a uniform spectral ceiling we prove a universal $O(k^{-2})$ upper bound for the von Neumann gap per site. Folded cubes give $\Omega(k^{-5/2})$, improving the earlier ring example. The optimal exponent under the spectral ceiling remains open.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Gaussian states, marginal spectra, orthogonal groups, signed graphs, polynomial approximation.\\
+\textbf{MSC 2020}\quad 81P40, 81P45, 20G40, 05C50, 41A10.
+
+\section{What a local energy bound permits}
+A list of reduced spectra records every unitarily invariant quantity on each named subsystem. It discards the orientation of the local coordinates. For Gaussian states this distinction matters already for two oscillators, since the full one- and two-site covariances determine the state up to displacement.
+
+Each site is one oscillator, with $[x_i,p_j]=\mathrm i\delta_{ij}$. Energies are mean occupations in these coordinates. Write $S_2=-\log\tr\rho^2$, $\Soo=-\tr\rho\log\rho$ in nats and take $\Delta S=S_+-S_-$ on the same named set of sites.
+\begin{theorem}\label{t:energy}
+Fix $E>0$. Choose any even integer $r\ge2$ with $r\ge 1000/E$. For every $k\ge2$ there are arbitrarily large even $N$ and two centered pure Gaussian states on $N$ sites with the following properties.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Every site has mean occupation at most $E$. Both coupling graphs are connected.
+\item On every set of at most $k$ sites, the two reduced density operators have identical spectra, including multiplicities.
+\item The $N/2$ sites with largest one-site entropies form the same unambiguous set $A$ for both states, and
+\[
+ \boxed{\quad\min\{\Delta S_2(A),\Delta \Soo(A)\}\ \ge\ \frac{3N}{20r}.\quad}
+\]
+\end{enumerate}
+In particular, no permutation and product of single-site unitaries identifies the two states.
+\end{theorem}
+The bound survives along a sequence with $k\to\infty$. This answers the existence question in \cite{prior}, Section~6. It gives no such guarantee for an arbitrarily prescribed growth law. Our construction permits $k$ of order $\sqrt{\log\log N}$ along a sequence. The upper bound of \cite{prior} rules out extensive discrepancies when $k/\sqrt N\to\infty$.
+
+Thus the optimal order in $k$ with an occupation bound alone, taking the supremum over system sizes, is $\Theta_E(1)$ for both entropies. The constant upper bound follows from subadditivity of the von Neumann entropy and the thermal maximum at energy $E$. The examples use very large systems and collective modes. Local quadrature measurements can distinguish the states.
+
+\paragraph{The second regime.}
+Use twice the symmetrized covariance, so the vacuum has symplectic eigenvalue one. Write $V_k(L)$ for the supremum of $|\Delta \Soo(A)|/N$ over balanced cuts and pure Gaussian pairs agreeing through $k$ sites, now requiring all squared symplectic eigenvalues on every reduction to be at most $L>1$. Put $d=\lfloor k/2\rfloor+1$.
+\begin{theorem}\label{t:spec}
+For $n=2k+4$ and $L-1\le n^2$,
+\[
+ \boxed{\qquad \frac{L-1}{128 n^{5/2}}\ \le\ V_k(L)\ \le\
+ \frac{2L}{d(d+1)}.\qquad}
+\]
+The upper bound holds for every $L>1$. For fixed $L$, the lower bound rules out a universal $O_L(k^{-3})$ rate.
+\end{theorem}
+The signed ring in \cite{prior} gives a von Neumann gap of order $k^{-3}$ and a sharp rate for R\'enyi-2 under the spectral ceiling. The new lower example uses a cube. A central binomial atom has mass of order $n^{-1/2}$, whereas a single ring frequency has mass of order $n^{-1}$.
+
+\section{Encoding a matrix in a pure state}
+Use a real symmetric matrix $B$ with zero diagonal. Apply $\exp(\mathrm i x^\top B x/2)$ to the vacuum as in the Gaussian graph description \cite{graph,review}. This sends $p$ to $p+Bx$ in the Heisenberg picture. Its covariance and occupation are
+\[
+ \Gamma_B=\begin{pmatrix}I&B\\ B&I+B^2\end{pmatrix},
+ \qquad \langle a_i^\dagger a_i\rangle=(B^2)_{ii}/4.
+\]
+Undoing the shear $B_{SS}$ within a reduction $S$ shows that the squared symplectic eigenvalues are those of
+\begin{equation}\label{eq:shear}
+ Y_S=I+(B^2)_{SS}-B_{SS}^2=I+B_{S,S^c}B_{S,S^c}^\top .
+\end{equation}
+The reduced density spectrum is a product of geometric spectra with ratios $(\sqrt y-1)/(\sqrt y+1)$, one per squared mode $y$. The two entropy functions to sum are
+\[
+ H_2(y)=\tfrac12\log y,\qquad
+ H_1(y)=(a+1)\log(a+1)-a\log a,\quad a=(\sqrt y-1)/2 .
+\]
+Here $0\log0=0$. For either $H$ we use
+\begin{equation}\label{eq:crude}
+ \tfrac12\log y\le H(y)\le\tfrac12\log y+1,\quad y\ge1.
+\end{equation}
+The lower bound follows from Jensen's inequality for the geometric law, and the upper one from $a\log(1+1/a)\le1$ and $a+1\le\sqrt y$.
+
+Given a symmetric $D\times D$ matrix $M$, use two sets of $D$ sites and take the off-diagonal blocks of $B$ to be $M$ with diagonal blocks zero. The first half then has mode matrix $I+M^2$. A quarter turn on the second half removes the phase and gives a real Gaussian with a term $\|x_{\rm second}-M x_{\rm first}\|^2$ in the exponent.
+
+\begin{lemma}[Choosing signs locally]\label{lem:switch}
+Give each index $i$ a vector of integer heights $h_i$. Suppose $M_\pm=P\pm Q$ are symmetric and
+\[
+ P_{ij}\ne0\ \Longrightarrow\ \|h_i-h_j\|_\infty\le1,\qquad
+ Q_{ij}\ne0\ \Longrightarrow\ \|h_i+h_j\|_\infty\le1 .
+\]
+If $\|h_i\|_\infty>2K+2$ everywhere, then on every set of at most $K$ indices a common diagonal matrix of signs conjugates the two restrictions of $M_\pm$ and also those of $M_\pm^2$. The same holds after doubling to $B_\pm$. In particular all reduced spectra through $K$ agree.
+\end{lemma}
+\begin{proof}
+On a set of size $s\le K$ we seek signs agreeing for $\|h_i-h_j\|_\infty\le2$ and opposite for $\|h_i+h_j\|_\infty\le2$. In a nonempty set choose a coordinate $c$ where some absolute height exceeds $2s+2$. Among the $s+1$ pairs $\{1,2\},\ldots,\{2s+1,2s+2\}$, some pair is missed by the absolute heights in this coordinate. Above that pair use the signs of the heights. Either proximity condition keeps both endpoints on the same side of the missing pair and forces the correct sign relation above it. Recurse below the pair, on a strictly smaller set.
+
+In a product of two entries through any intermediate vertex, including one outside the set, an even number of $Q$ factors gives the first proximity condition and an odd number gives the second. This proves the claim term by term. Give both copies the original heights for the doubling and use \eqref{eq:shear}.
+\end{proof}
+
+\section{A determinant bit over eleven elements}
+For an even integer $m\ge 6$ use the standard dot product on $W=\F_{11}^m$ and let $G=O(W)$ with uniform probability. Identify the determinant with a real sign $\sigma$. Our multiplier is
+\[
+ j(g)=\dim\ker(g-I),\qquad X(g)=11^{j(g)},\qquad f(g)=X(g)-11 .
+\]
+The fixed-vector statistics of classical groups have been studied extensively, including by Fulman and Stanton \cite{fixed}. We need just a few finite identities.
+\begin{lemma}\label{lem:finite}
+One has
+\[
+ \sigma(g)=(-1)^{j(g)},\qquad \E f=1,\qquad \E f^2\le1321.
+\]
+Every function of $gx_1,\ldots,gx_a$ for fixed vectors $x_i$ with $2a<m$ is orthogonal to $\sigma$.
+\end{lemma}
+\begin{proof}
+For $N=g-I$ the column spaces of $N$ and $N^\top$ both equal $\ker(N)^\perp$. Thus $N=UDU^\top$ with $U$ of full column rank $b=\operatorname{rank}N$ and $D$ invertible. Indeed factor $N=UC$ and use the common space to factor $C=DU^\top$. Now $gN^\top=-N$ gives
+\[
+ (I+DU^\top U)D^\top=-D .
+\]
+The determinant identity $\det(I+UDU^\top)=\det(I+DU^\top U)$ gives $\det g=(-1)^b=(-1)^{j(g)}$.
+
+The orthogonal complement of the prescribed vectors has dimension greater than $m/2$. It contains a vector of nonzero norm, since otherwise polarization would make it totally isotropic. Reflection in this vector fixes the entire tuple and reverses the determinant. Right multiplication by that reflection proves orthogonality, including equal sizes of the two determinant sectors.
+
+Burnside's lemma gives $\E X$ and $\E X^2$ by counting orbits on vectors and ordered pairs, respectively. Witt extension identifies tuples with the same linear relations and Gram matrix. In particular the vector orbits are zero and the eleven possible norms of nonzero vectors. Every field element is a sum of two squares since the set of squares has size six and intersects every translate of its negative. Use a leading coordinate one to ensure a nonzero vector. For pairs the zero tuple gives one orbit, rank one gives at most $12\cdot11$ by choosing a kernel line and the norm of a generating image, and rank two gives at most $11^3$ by the three Gram entries. Hence $\E X=12$, $\E X^2\le1464$, giving the assertion.
+\end{proof}
+
+Here is the reason for subtracting eleven. In the positive sector $|f|\ge10$, whereas in the negative sector $f\ge0$ with conditional mean one. The mean follows by applying orthogonality to each indicator $gx=x$. By \eqref{eq:crude}, $H(1+f^2)\ge2$ in the positive sector. Its mean in the negative sector is at most $3/2$ since $\log(1+t^2)\le t$ for $t\ge0$ by differentiation. Meanwhile every product of fewer than $m/2$ two-sided translates of $f$ has equal means in the two sectors, by expanding each $f(agb)$ into one-vector tests and a constant. The next step turns this cancellation into equality of actual subsystem spectra.
+
+\section{From one flat coordinate to almost a whole basis}
+Take $K=2k$, $a=2K+3$ and $m=4a+4$. In $\ell^2(G;\R)$ with counting measure let $U_j$ be the span of all functions depending on the images of $j$ prescribed vectors. These nested spaces begin with constants. Multiplication by $\sigma$ defines an orthogonal involution $T$. Lemma~\ref{lem:finite} implies
+\[
+ U_i\perp T U_j \quad(2(i+j)<m),\qquad
+ f(b\,\cdot\,c)U_j\subseteq U_{j+1}\quad(b,c\in G).
+\]
+Give $U_j\ominus U_{j-1}$ height $a-j$ for $0\le j<a$, taking $U_{-1}=0$. Give its image under $T$ the opposite height. On the remaining space give height zero. Take orthonormal bases on the positive side, their images on the negative side, and an orthonormal eigenbasis of $T$ on the remainder. Thus $T$ permutes basis vectors up to signs. Only two vectors have absolute height $a$, the normalized constant and normalized determinant.
+
+Every multiplication operator $f(b\,\cdot\,c)$ connects heights differing by at most one. On one side this follows from degree growth and self-adjointness. On the other it follows by commuting the multiplier past $T$. Between opposite sides use $2(i+j+1)<m$ for the underlying degrees $i,j<a$. The middle space can couple to either side only at degree $a-1$.
+
+\subsection{The product construction}
+Put $s=|G|$ and take the tensor basis on $\ell^2(G^p;\R)$. Define commuting multiplication operators
+\[
+ F(g_1,\ldots,g_p)=f(g_1\cdots g_p),\qquad
+ J(g_1,\ldots,g_p)=\sigma(g_1\cdots g_p).
+\]
+Each basis tensor now carries $p$ heights. The matrix of $F$ connects heights differing by at most one in \emph{each} coordinate, since fixing all other group elements gives a two-sided translate. The involution $J=T^{\otimes p}$ flips all the heights.
+
+Keep tensors with at least one extreme coordinate. The discarded fraction is exactly
+\begin{equation}\label{eq:frac}
+ \eta=(1-2/s)^p.
+\end{equation}
+For every kept tensor $u$, integrating first in any extreme coordinate gives
+\begin{equation}\label{eq:diag}
+ \langle u,Fu\rangle=1,\qquad
+ \|Fu\|^2=\E f^2\le1321.
+\end{equation}
+Indeed that coordinate has constant squared magnitude $1/s$, and multiplication on either side by fixed group elements preserves uniform measure.
+
+Choose one representative $u_i$ in each kept pair under $J$, ignoring orientation signs. The two orthonormal lists $e_i^\pm=(u_i\pm Ju_i)/\sqrt 2$ lie in the respective sign sectors. Each list has $D=(1-\eta)s^p/2$ vectors. Compression of $F$ to these lists gives
+\[
+ M_\pm=P\pm Q,\qquad P_{ij}=\langle u_i,Fu_j\rangle,\qquad
+ Q_{ij}=\langle u_i,FJu_j\rangle .
+\]
+The heights of the representatives satisfy Lemma~\ref{lem:switch} since $a>2K+2$. Consequently both $M_\pm$ have the same entry magnitudes, including identical support. Also $Q_{ii}=0$. The two-step bandwidth gives $\langle u_i,F^2 Ju_i\rangle=0$. Hence \eqref{eq:diag} implies
+\begin{equation}\label{eq:retained}
+ (M_\pm)_{ii}=1,\qquad
+ \sum_j (M_\pm)_{ij}^2\le\|Fe_i^\pm\|^2\le1321 .
+\end{equation}
+
+\subsection{How much entropy survives compression?}
+Both full sign sectors have dimension $s^p/2$, since the product is uniform. Put $b=s^p/2-D$, $R=(11^m+11)^2$. Choose $p$ large enough that $\eta R\le10(1-\eta)$, equivalently $bR\le10D$. For instance $p=\lceil s\log(2R)\rceil$ suffices by \eqref{eq:frac}.
+
+On the negative sector $F$ is positive semidefinite. Its compression has trace $D$ by \eqref{eq:retained}, so its eigenvalues $\mu_i$ give $\sum_i H(1+\mu_i^2)\le3D/2$. On the positive sector let $v_i$ be orthonormal eigenvectors of the compression, with eigenvalues $\lambda_i$. Extend them by zero and put $\epsilon_i=\|Fv_i-\lambda_i v_i\|^2$. The residual lies in the discarded part. Since $|f|\ge10$ throughout the positive sector,
+\[
+ \lambda_i^2+\epsilon_i\ge100,\qquad
+ \sum_i\epsilon_i\le bR\le10D .
+\]
+For the sum, use Parseval in each of the $b$ omitted rows and $\|F\|^2\le R$. The chord of $\tfrac12\log(1+t)$ on $[0,100]$ and monotonicity give $H(1+\lambda_i^2)\ge 2-\epsilon_i/50$. Subtracting,
+\begin{equation}\label{eq:gap}
+ \sum_i H(1+\lambda_i^2)-\sum_i H(1+\mu_i^2)
+ \ \ge\ (2-1/5-3/2)D=3D/10 .
+\end{equation}
+This proves the gap $3/20$ per physical site for the doubled matrices before energy adjustment. Keeping one tensor factor flat was enough to control the energy at each retained coordinate. Taking a long product made the discarded fraction arbitrarily small without changing the full distribution of $F$.
+
+\section{Any positive occupation bound}\label{sec:clones}
+Replace each label by $r$ copies and the cross-coupling by
+\[
+ C_\pm=M_\pm\otimes \frac{\mathbf 1\mathbf 1^\top}{r}.
+\]
+This adds only zero singular values. Each squared row norm is at most $1321/r$. Without further changes the doubled system may have several components. We now join them and distinguish the two halves using only couplings within the first half.
+
+The common support graph on the original labels has an edge for each nonzero entry of $M_\pm$. Every label has a diagonal entry one, so the components after doubling and copying correspond exactly to the original components. Choose one anchor label in each component. On the first half pair the $r$ copies of every label into a matching with weights $\sqrt{2000/r}$. Join the components in a path using the first copy of each anchor, with edge weights $1/\sqrt r$. Denote the sum of these two symmetric matrices by $W$. Take
+\[
+ B_\pm=\begin{pmatrix}W&C_\pm\\ C_\pm^\top&0\end{pmatrix}.
+\]
+The squared row norms on the first half are between $2000/r$ and $3323/r$, and on the other half at most $1321/r$. The energy bound follows. The singleton squared modes are one plus these row norms, so their spectra identify the first half. Equation~\eqref{eq:shear} shows that $W$ does not alter its entropy. The graph is connected. Indeed the state is entangled across every nontrivial partition, since every crossing edge gives a nonzero cross-covariance.
+
+For any set of at most $k$ observed sites, collect their original labels and the anchors of all components touched. There are at most $2k=K$ such labels. Choose the signs of Lemma~\ref{lem:switch} for $M_\pm$ on these labels. Reverse all signs within a component if needed so that each anchor carries sign $+1$. This preserves the conjugations since both $M_\pm$ and $M_\pm^2$ vanish between components. Extend the signs to both halves and all copies, giving unobserved anchors sign $+1$ as well.
+
+Every edge of $W$ preserves the sign. The blocks of $B_\pm^2$ involving two cross-couplings use $M_\pm^2$ because the copying matrix is a projection. In a mixed term $WC_\pm$ or its transpose the intermediate label is the original label or an anchor. If it is the anchor of an untouched component, the cross-coupling to an observed endpoint vanishes. This verifies the same conjugation on all observed blocks of $B_\pm$ and $B_\pm^2$. Apply \eqref{eq:shear}.
+
+The gap \eqref{eq:gap} is unchanged, and $N=2rD$. A product of single-site unitaries preserves every reduced spectrum. Any additional permutation must preserve the half identified by the singletons, contradicting the gap. This proves Theorem~\ref{t:energy}.
+
+For the indicated choice of $p$, $\log\log N=\Theta(m^2)$ at fixed $E,r$. Indeed $s\le11^{m^2}$ and $s\ge11^{c m^2}$ for some absolute $c>0$ as $m$ grows. For the latter, $m$ is divisible by four. The dot product in four dimensions over $\F_{11}$ has a totally isotropic plane spanned by $(1,0,1,3)$ and $(0,1,-3,1)$. Splitting into hyperbolic pairs therefore embeds $\mathrm{GL}_{m/2}(11)$ via $U\oplus U^{-\top}$ in hyperbolic coordinates. Even the upper unitriangular subgroup suffices. Thus $\log p=\Theta(m^2)$ and the claim follows. Larger $p$ also work.
+
+\section{A uniform upper bound with a spectral ceiling}
+For a cut $A$ let $y_i$ be its squared symplectic eigenvalues, and write $\Delta$ for subtraction of the two lists' sums. The local data imply
+\begin{equation}\label{eq:poly}
+ \Delta\sum_i P(y_i)=0\qquad (\deg P<d).
+\end{equation}
+For completeness, the density spectrum recovers the geometric ratios by dividing by the largest eigenvalue, taking the largest remaining value below one and subtracting a copy of the multiset scaled by that value. This removes the chosen thermal factor. Repeat and fill remaining modes with vacuum. Each positive multiplicity is finite. In site order let $\Omega$ be the direct sum of the one-site symplectic forms. For integer $j>0$ the $j$th power sum is $(-1)^j\tr[(\Omega_A\Gamma_A)^{2j}]/2$. Each term involves at most $2j$ sites. Inclusion-exclusion recovers the contribution with a given exact support from power sums on its subsets. These agree for $2j\le k$ by hypothesis, proving \eqref{eq:poly} as in \cite{prior}.
+
+The key point is to integrate the moving singularity of the logarithm. Direct integration gives
+\[
+ H_1(y)=1-\log 2+\tfrac12\int_0^1\log(y-x^2)\,dx,\qquad y\ge1 .
+\]
+At $y=1$ the endpoint is integrable. Fix $0<x<1$ and put
+\[
+ z=\frac{y-x^2}{1-x^2},\qquad q=1-\sqrt{(1-x)/L}.
+\]
+Then $1\le z\le ((1+q)/(1-q))^2$. Write $z=(1+2q\cos\theta+q^2)/(1-q)^2$. Taking real parts in the logarithmic series gives
+\[
+ \log z=-2\log(1-q)+2\sum_{j\ge1}(-1)^{j+1}\frac{q^j}{j}\cos(j\theta).
+\]
+The terms with $j<d$ are polynomial in $y$ of degree less than $d$. The remaining tail has absolute value at most $2q^d/[d(1-q)]$. Since the scalar shift $\log(1-x^2)$ cancels as well, \eqref{eq:poly} yields
+\[
+ \left|\tfrac12\Delta\sum_i\log(y_i-x^2)\right|
+ \le \frac{2|A|q^d}{d(1-q)}
+ =\frac{d}{dx}\left(\frac{4|A|L q^{d+1}}{d(d+1)}\right).
+\]
+Integrating and dividing by $N=2|A|$ proves the upper bound. If desired, choose instead the root $q\in(0,1)$ of $(1-x)=(L-1)(1-q)^2/(4q)$. Then $z\le1+(L-1)/(1-x)$, which is precisely the new upper endpoint. Substituting and extending the resulting positive integral to $0<q<1$ gives the sharper bound
+\[
+ V_k(L)\le\frac{L-1}{4d}\left(\frac{1}{d-1}+\frac1d\right),\qquad d\ge2.
+\]
+
+\section{A folded cube beats the ring}
+Let $c=L-1$, $n\ge2k+4$ and $c\le n^2$. Use the $2n$-bit cube, ignoring the last bit so that two identical copies are present. Write $T_i$ for flipping bit $i$ and put
+\[
+ M_s=\frac{\sqrt c}{2n}
+ \left(\sum_{i=1}^{2n-1}T_i+s\prod_{i=1}^{2n-1}T_i\right),\qquad s=\pm1.
+\]
+Double these matrices as in Section~2. The operator norm is at most $\sqrt c$, so \eqref{eq:shear} gives $1\le y\le L$ on every cut. Give a vertex $u$ one height for each bit string $v$, equal to the number of matches on the first $2n-1$ bits minus $n$. A single flip changes this by one and a simultaneous flip sends height $h$ to $-1-h$. At $v=u$ the height is $n-1$. Lemma~\ref{lem:switch} applies for $K=k$.
+
+The Walsh characters diagonalize the translations \cite{cube}. On a sign string $(\epsilon_1,\ldots,\epsilon_{2n-1})$, each $T_i$ contributes $\epsilon_i$ and the last term contributes $\epsilon_{2n}=s\prod_{i<2n}\epsilon_i$. Thus $M_s$ has the law of $\sqrt c\sum_i\epsilon_i/(2n)$ under uniform signs conditioned on product $s$. Accounting for the doubling, the absolute gap per physical site is
+\begin{equation}\label{eq:walsh}
+ \left|\E\left[\left(\prod_i\epsilon_i\right)
+ H_1\left(1+\frac{c}{n^2}\left(\tfrac12\sum_i\epsilon_i\right)^2\right)\right]\right|.
+\end{equation}
+Pairing the signs identifies this expression with $|D_n[H_1(1+cx^2/n^2)]|$, where
+\[
+ Tf(x)=\frac{2f(x)-f(x+1)-f(x-1)}4,\qquad D_nf=(T^nf)(0).
+\]
+Indeed each pair gives shifts $1,0,0,-1$ with signed weights $-1,1,1,-1$ after a common sign change.
+
+For $R_u(x)=(1+ux^2)^{-1}$ one has the exact identity
+\begin{equation}\label{eq:res}
+ D_n R_u=\prod_{j=1}^n\frac{uj(j-1/2)}{1+uj^2}.
+\end{equation}
+To see it, expand $D_n g=4^{-n}\sum_{j=-n}^n(-1)^j{2n\choose n+j}g(j)$. Comparing coefficients gives
+$D_n(x^2g)=n^2D_ng-n(n-1/2)D_{n-1}g$. Apply this to $R_u$ and use $D_n1=0$ for $n>0$. In particular $D_n R_u\ge 1/(8\sqrt n)$ for $u\ge1$. Indeed $\prod_{j=1}^n(1-1/(2j))\ge1/(2\sqrt n)$ by induction and $\prod_{j=1}^n(1+1/j^2)\le 4$ since for $j\ge2$ each factor is at most $j^2/(j^2-1)$.
+
+The derivative of $D_n\log(1+ux^2)$ is $-D_n R_u/u$. Hence this expression is nonpositive, and at most $-1/(16\sqrt n)$ once $u\ge2$, by integrating from one to two. In the thermal integral use $u=c/(n^2(1-t^2))$. On $1-c/(4n^2)\le t<1$ this is at least two. The rest has the same sign. Accounting for the factor $1/2$ gives $c/(128 n^{5/2})$ in \eqref{eq:walsh} and proves Theorem~\ref{t:spec}.
+
+\section{Where the two exponents come from}\label{sec:obstruction}
+Two restricted problems have different sharp exponents. This limits what one can achieve by reweighting the cube or improving the polynomial approximation alone.
+
+\subsection{No better rate from reweighting the cube}
+\begin{proposition}\label{p:extreme}
+Let $m$ tend to infinity through even integers, fix $c>0$, and let $\epsilon_i$ be independent uniform signs. Among affine scores $X=b+\sum_{i=1}^m a_i\epsilon_i$ with $|X|\le1$ everywhere, the maximum of
+\[
+ \left|\E\left[\left(\prod_i\epsilon_i\right)H_1(1+cX^2)\right]\right|
+\]
+is asymptotic to
+\[
+ \boxed{\quad \frac{7\sqrt{2\pi}\,\zeta(3)}{\pi^3}\,c\,m^{-5/2} .\quad}
+\]
+Equal weights $a_i=1/m$ and $b=0$ attain this asymptotic. The same upper bound holds for sums of independent random variables with a balanced sign attached to each summand, the pairs being independent, provided the sum lies in $[-1,1]$ almost surely.
+\end{proposition}
+\begin{proof}
+Define $K(t)=\int_0^1\exp(-t\sqrt{1-x^2}/\sqrt c)\,dx$. Then $K(t)\le2c/t^2$ by replacing $\sqrt{1-x^2}$ with $\sqrt{1-x}$. Also $t^2 K(t)\to c$. For the latter substitute $x=1-v/t^2$ and dominate by $\exp(-\sqrt{v/c})$ on the extended half-line.
+
+For $a>0$ the identity
+$\tfrac12\log(1+z^2/a^2)=\int_0^\infty e^{-at}(1-\cos(tz))\,dt/t$
+follows by differentiating in $z$ and integrating back from zero. Tonelli's theorem for the nonnegative integrands followed by the finite sign sum gives the bound
+\[
+ \int_0^\infty K(t)\prod_i|\sin(a_it)|\,\frac{dt}{t}.
+\]
+For equal weights and zero shift the cosine average has a constant sign since $m$ is even, giving equality. Since $\sum_i|a_i|\le1$, below $\sqrt m$ the product is at most $(t/m)^m$, a negligible contribution. For the rest use $K(t)=(c+o(1))/t^2$ uniformly. H\"older's inequality for the measure $dt/t^3$ gives
+\[
+ \int_0^\infty\prod_i|\sin(a_it)|\,\frac{dt}{t^3}
+ \le\left(\prod_i|a_i|\right)^{2/m} I_m\le m^{-2}I_m,\qquad
+ I_m=\int_0^\infty\frac{|\sin u|^m}{u^3}\,du .
+\]
+These bounds are equalities for equal weights. Finally,
+\[
+ \sqrt m I_m\longrightarrow \sqrt{2\pi}\sum_{j\ge0}(\pi/2+j\pi)^{-3}
+ =\frac{7\sqrt{2\pi}}{\pi^3}\zeta(3).
+\]
+Indeed $u<\pi/4$ contributes exponentially little by $|\sin u|\le u$. On each remaining half-wave rescale distance to the maximum by $\sqrt m$ and use $\cos v\le e^{-v^2/2}$ for $|v|\le\pi/2$. The rescaled integrals admit a summable bound $C(1+j)^{-3}$. For the independent-pair extension, draw one value from each conditional distribution given each sign, independently between factors. Conditional on these draws the score is affine in fresh independent signs and all sign combinations obey the bound almost surely. Average the uniform estimate.
+\end{proof}
+
+\subsection{No better rate from power sums alone}
+\begin{proposition}\label{p:mom}
+Among probability measures on $[1,L]$ agreeing on all polynomials of degree less than $d$, the largest difference in mean $H_1$ has order $\Theta_L(d^{-2})$. Finite support suffices for the lower estimate.
+\end{proposition}
+\begin{proof}
+The upper proof applies with probability integrals in place of normalized sums. Set $c=L-1$, $\theta_j=2\pi j/(4d)$ for $0\le j<4d$, and $y(\theta)=1+c(1-\cos\theta)/2$. Take the signed weights
+\[
+ w_j=\frac{(-1)^j}{4d}\,F_d(\theta_j),\qquad
+ F_d(\theta)=\frac1d\left|\sum_{\ell=0}^{d-1}e^{\mathrm i\ell\theta}\right|^2
+ =\sum_{|h|<d}(1-|h|/d)e^{\mathrm ih\theta}.
+\]
+The absolute weights sum to one. Their signed sum kills frequencies $|h|\le d$ by discrete orthogonality, hence also the required polynomials in $y$. Twice the positive and twice the negative parts pushed forward by $y$ are the desired probability measures.
+
+For $0<x<1$, put $a=1-x^2$ and $\rho=(\sqrt{a+c}-\sqrt a)/(\sqrt{a+c}+\sqrt a)$. Up to a constant,
+\[
+ \tfrac12\log(y(\theta)-x^2)
+ =-\sum_{\ell\ge1}\frac{\rho^\ell}{\ell}\cos(\ell\theta)+\mathrm{constant}.
+\]
+The signed average of each cosine is nonnegative by the Fourier coefficients of $F_d$. For frequencies $\ell=2d+h$, $|h|<d$, it is $1-|h|/d$. On the final interval $1-c/(128d^2)\le x<1$ and for $d$ large, $1-\rho\le1/(4d)$, so $\rho^\ell\ge1/4$ for $\ell\le3d$. Keeping just this frequency band gives a signed average of magnitude at least $d/(12d)=1/12$ throughout that interval. Integrating without cancellation and doubling gives a gap of at least $c/(768d^2)$.
+\end{proof}
+
+The weights in Proposition~\ref{p:mom} describe a relaxed problem. The argument supplies no pair of Gaussian states whose overlapping marginal spectra agree. Conversely, Proposition~\ref{p:extreme} places no restriction on a general Gaussian pair. The precise open question is whether the extra compatibility imposed by all overlapping subsets improves the $k^{-2}$ bound. The energy-only construction evades this issue through unbounded collective modes.
+
+\section{Verification and scope}
+The supplement proves the following existence statement in Lean, with no hypotheses beyond the choice of $k$.
+\begin{theorem}[Matrix form verified in Lean]\label{t:lean}
+For every $k\in\mathbb N$ there is a positive integer $D$ and two symmetric real zero-diagonal matrices on $N=2D$ sites. Each squared row norm is at most $1321$. The mode lists from \eqref{eq:shear} agree on every set of at most $k$ sites. On the first $D$ sites the differences of the summed $H_1$ and $H_2$ are both at least $3N/20$.
+\end{theorem}
+The formal proof constructs an adapted orthonormal basis, selects representatives, and controls leakage directly by an orthogonal projection. Every discarded tensor avoids at least one predesignated extreme row in every coordinate, which bounds the discarded fraction by $(1-1/s)^p$. The Gaussian interpretation gives the fixed per-site occupation limit $1321/4$.
+
+
+\begin{center}\small
+\begin{tabular}{@{}p{.38\linewidth}p{.58\linewidth}@{}}
+\toprule
+Declaration & Scope\\
+\midrule
+\raggedright\texttt{growing\_cutoff} &
+Unconditional existence in Theorem~\ref{t:lean}, with the same two matrices witnessing both gaps.\\[3pt]
+\raggedright\texttt{fixed\_parity}, \texttt{reflection\_exists}, \texttt{small\_orthogonality} &
+Determinant parity, pointwise tuple stabilizers and cancellation of all small image tests.\\[3pt]
+\raggedright\texttt{group\_energy}, \texttt{group\_thermal}, \texttt{group\_renyi\_two} &
+Finite orbit counts, the second-moment bound and both entropy gaps before compression.\\[3pt]
+\raggedright\texttt{adapted\_basis\_exists}, \texttt{representatives} &
+Complete basis with signed involution, selection of its tensor pairs and the required cardinality estimate.\\[3pt]
+\raggedright\texttt{adapted\_band}, \texttt{lifted\_band}, \texttt{flat\_moments}, \texttt{local\_lift} &
+The one-coordinate filtration, product sparsity and diagonal moments. The signed restrictions give equality of local squared modes including multiplicities.\\[3pt]
+\raggedright\texttt{sector\_gap}, \texttt{shear\_leakage\_gap} &
+Entropy lower bound after compression, from the bounds on the two sign sectors.\\[3pt]
+\raggedright\texttt{thermal\_matched\_bound}, \texttt{local\_to\_global\_von} &
+The upper bound for matched lists, including vacuum modes, and its specialization to positive definite real precision matrices.\\[3pt]
+\raggedright\texttt{folded\_witness} &
+The signed matrices, agreement on all small sets, ceiling on every cut and the $n^{-5/2}$ lower estimate.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The operator interpretation of Gaussian covariances and thermal spectra is an external input. The copying and connection step for arbitrary $E$, the explicit size estimate and the final local-unitary interpretation of Theorem~\ref{t:energy} are paper arguments. For Theorem~\ref{t:spec}, the passage from arbitrary Gaussian covariance matrices to the matched lists, the optional sharper upper constant and both propositions in Section~\ref{sec:obstruction} are on paper. The archive contains the precise statements, source and verification logs, including the earlier supporting modules from \cite{prior}.
+
+\paragraph{Checks on small instances.}
+The included Python script verifies fixed-space parity on 600 products of reflections and finds exact common signs for all 2,080 singletons and pairs of a 64-site doubled folded cube. At $c=1$ and $m=2048$ the binomial expression \eqref{eq:walsh} multiplied by $m^{5/2}$ is $0.680931$, compared with $0.680242$ in the limit. The script also tests the discrete cosine cancellations in Proposition~\ref{p:mom}. It does not attempt to store the large tensor construction.
+
+\paragraph{Status.}
+Research draft. The results have not been peer reviewed. Priority remains open. OpenAI Codex assisted with the mathematics, formalization, numerical checks and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{prior} A. R. Motavalli,
+\href{https://doi.org/10.5281/zenodo.25517028}{How much Gaussian entanglement can local spectra miss?}, Zenodo preprint (2026).
+\bibitem{graph} N. C. Menicucci, S. T. Flammia and P. van Loock,
+Graphical calculus for Gaussian pure states, \arxiv{1007.0725}.
+\bibitem{review} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.
+\bibitem{fixed} J. Fulman and D. Stanton, On the distribution of the number of fixed vectors for the finite classical groups, \arxiv{1505.06383}.
+\bibitem{cube} W.-C. Cheung and C. Godsil, Perfect state transfer in cubelike graphs, \arxiv{1010.4721}.
+\end{thebibliography}
+\end{document}

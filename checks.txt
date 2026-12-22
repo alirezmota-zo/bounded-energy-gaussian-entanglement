@@ -1,0 +1,19 @@
+Orthogonal products over F_11, 600 exact fixed-space parity checks
+Folded 6-cube, 64 physical sites, exact switches for 2080 subsets
+Cube with c=1. Columns m, gap per site, scaled by m^(5/2)
+   16  7.6739830142e-04  0.78581586
+   32  1.2570905889e-04  0.72818465
+   64  2.1459781018e-05  0.70319410
+  128  3.7304015719e-06  0.69148141
+  256  6.5403417724e-07  0.68580454
+  512  1.1514673866e-07  0.68300919
+ 1024  2.0313920540e-08  0.68162207
+ 2048  3.5873875914e-09  0.68093112
+Limit 0.68024191
+Moment relaxation c=1. Columns d, max cosine error, d^2 times gap
+    8  1.135e-15  0.08704897
+   16  1.669e-15  0.08674085
+   32  2.504e-15  0.08666754
+   64  6.316e-15  0.08664942
+  128  1.682e-14  0.08664490
+  256  2.537e-14  0.08664377

@@ -1,0 +1,12 @@
+name = "growing_cutoff"
+version = "1.0.0"
+defaultTargets = ["Growing"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Growing"
+roots = ["Links", "Marginals", "ShiftCycle", "CycleFactor", "Extremes", "RingEntropy", "Skew", "TiltGap", "Repeat", "Blind", "Network", "Spectra", "WalkMoments", "LogTail", "EntropyBound", "Thermal", "SpectralIntegral", "VonUpper", "FixedParity", "Reflections", "VectorOrbits", "OrbitCounts", "ParityGap", "GroupGap", "TestFlag", "ProductLift", "LocalSwitch", "ShearModes", "Bridge", "Compression", "Leakage", "Cube", "CubeWalsh", "CubeBounds", "AdaptedBasis", "Representatives", "RowEstimate", "TensorRows", "Restriction", "Sector", "Existence", "Growing"]

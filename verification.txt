@@ -1,0 +1,150 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
+Using a fresh output directory with prebuilt Mathlib and dependencies.
+Checking Links.lean
+Checking Marginals.lean
+'GaussianLoops.excess_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.interaction_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.singleton_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.observed_eq_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.observed_injective_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftCycle.lean
+'GaussianLoops.shiftCycle_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.shiftCycle_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CycleFactor.lean
+'GaussianLoops.cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_det_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_det_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.cycle_log_det_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extremes.lean
+'GaussianLoops.spectral_product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.spectral_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.modes_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.entropy₂_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.entropy₂_active_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RingEntropy.lean
+'GaussianLoops.RingExample.ring_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Skew.lean
+Checking TiltGap.lean
+'GaussianLoops.Tilt.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Repeat.lean
+'GaussianLoops.Tilt.copies_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.copies_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.copies_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Blind.lean
+'GaussianLoops.Tilt.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.blind_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Network.lean
+Checking Spectra.lean
+'GaussianLoops.Tilt.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.edge_of_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WalkMoments.lean
+'GaussianLoops.Tilt.local_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogTail.lean
+'GaussianLoops.Tilt.log_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EntropyBound.lean
+'GaussianLoops.Tilt.local_to_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Thermal.lean
+'GaussianLoops.Tilt.thermal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpectralIntegral.lean
+'GaussianLoops.Tilt.mode_shift_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.strictly_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.von_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.von_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VonUpper.lean
+'GaussianLoops.Tilt.thermal_matched_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Tilt.local_to_global_von' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedParity.lean
+'GaussianLoops.Fluctuation.det_rank_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.det_fixedDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.fixed_count_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.fixed_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reflections.lean
+'GaussianLoops.Fluctuation.reflection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VectorOrbits.lean
+'GaussianLoops.Fluctuation.pair_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitCounts.lean
+'GaussianLoops.Fluctuation.fixed_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.fixed_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ParityGap.lean
+'GaussianLoops.Fluctuation.thermal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.parity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.energy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupGap.lean
+'GaussianLoops.Fluctuation.score_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.small_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.sector_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.group_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.group_thermal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.group_renyi_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TestFlag.lean
+'GaussianLoops.Fluctuation.testFlag_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.flag_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.translate_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.Adapted.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.Adapted.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.adapted_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductLift.lean
+'SpectralGap.lifted_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.lifted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalSwitch.lean
+'SpectralGap.local_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.local_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShearModes.lean
+'SpectralGap.switch_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.local_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.left_half_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.left_half_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.double_local_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+'SpectralGap.local_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.flat_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compression.lean
+'SpectralGap.compressed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Leakage.lean
+'SpectralGap.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.retained_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.leakage_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.half_spectral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.shear_leakage_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cube.lean
+'SpectralGap.Cube.cube_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeWalsh.lean
+'SpectralGap.Cube.folded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.Cube.small_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeBounds.lean
+'SpectralGap.Cube.folded_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
+Using a fresh output directory with prebuilt Mathlib and dependencies.
+Checking AdaptedBasis.lean
+'GaussianLoops.Fluctuation.adapted_basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowEstimate.lean
+'SpectralGap.pair_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.row_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.band_row_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib revision: d13f23b723b8a846827a245b89c10fc7d3f11612
+Using a fresh output directory with prebuilt Mathlib and dependencies.
+Checking Representatives.lean
+'GaussianLoops.Fluctuation.representative_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianLoops.Fluctuation.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorRows.lean
+'SpectralGap.tensor_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Restriction.lean
+'SpectralGap.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.word_sector_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sector.lean
+'SpectralGap.sector_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralGap.sector_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Existence.lean
+'SpectralGap.growing_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Growing.lean
+'SpectralGap.retained_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
