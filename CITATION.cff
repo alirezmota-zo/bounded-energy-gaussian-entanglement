@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If using this unrefereed preprint, cite it as follows."
+title: "Bounded energy does not make local spectra sufficient"
+authors:
+  - given-names: "Ali Reza"
+    family-names: Motavalli
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-24
+url: "https://github.com/alirezmota-zo/bounded-energy-gaussian-entanglement/blob/main/growing.pdf"
+repository-code: "https://github.com/alirezmota-zo/bounded-energy-gaussian-entanglement"
+preferred-citation:
+  type: unpublished
+  title: "Bounded energy does not make local spectra sufficient"
+  authors:
+    - given-names: "Ali Reza"
+      family-names: Motavalli
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/bounded-energy-gaussian-entanglement/blob/main/growing.pdf"

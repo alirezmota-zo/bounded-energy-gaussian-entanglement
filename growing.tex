@@ -26,7 +26,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, entanglement, margi
 \raggedbottom
 \title{\vspace{-2.2em}Bounded energy does not make\\local spectra sufficient}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{22 December 2026}
+\date{}
 \begin{document}
 \maketitle
 
@@ -61,14 +61,14 @@ The bound survives along a sequence with $k\to\infty$. This answers the existenc
 Thus the optimal order in $k$ with an occupation bound alone, taking the supremum over system sizes, is $\Theta_E(1)$ for both entropies. The constant upper bound follows from subadditivity of the von Neumann entropy and the thermal maximum at energy $E$. The examples use very large systems and collective modes. Local quadrature measurements can distinguish the states.
 
 \paragraph{The second regime.}
-Use twice the symmetrized covariance, so the vacuum has symplectic eigenvalue one. Write $V_k(L)$ for the supremum of $|\Delta \Soo(A)|/N$ over balanced cuts and pure Gaussian pairs agreeing through $k$ sites, now requiring all squared symplectic eigenvalues on every reduction to be at most $L>1$. Put $d=\lfloor k/2\rfloor+1$.
+Use twice the symmetrized covariance, so the vacuum has symplectic eigenvalue one. Write $V_k(L)$ for the supremum of $|\Delta \Soo(A)|/N$ over balanced cuts (that is, even $N$ and $|A|=N/2$) and pure Gaussian pairs agreeing through $k$ sites, now requiring all squared symplectic eigenvalues on every reduction to be at most $L>1$. Put $d=\lfloor k/2\rfloor+1$.
 \begin{theorem}\label{t:spec}
 For $n=2k+4$ and $L-1\le n^2$,
 \[
  \boxed{\qquad \frac{L-1}{128 n^{5/2}}\ \le\ V_k(L)\ \le\
- \frac{2L}{d(d+1)}.\qquad}
+ \frac{L-1}{4d(d-1)}.\qquad}
 \]
-The upper bound holds for every $L>1$. For fixed $L$, the lower bound rules out a universal $O_L(k^{-3})$ rate.
+The upper bound holds for every $L>1$ and $k\ge2$. Moreover, for every fixed $L>1$, $\limsup_{k\to\infty}d^2V_k(L)\le (L-1)/8$. For fixed $L$, the lower bound rules out a universal $O_L(k^{-3})$ rate.
 \end{theorem}
 The signed ring in \cite{prior} gives a von Neumann gap of order $k^{-3}$ and a sharp rate for R\'enyi-2 under the spectral ceiling. The new lower example uses a cube. A central binomial atom has mass of order $n^{-1/2}$, whereas a single ring frequency has mass of order $n^{-1}$.
 
@@ -223,24 +223,56 @@ The key point is to integrate the moving singularity of the logarithm. Direct in
 \[
  H_1(y)=1-\log 2+\tfrac12\int_0^1\log(y-x^2)\,dx,\qquad y\ge1 .
 \]
-At $y=1$ the endpoint is integrable. Fix $0<x<1$ and put
+At $y=1$ the endpoint is integrable. The preceding revision's moving-singularity estimate yields $2L/[d(d+1)]$ for the normalized balanced-cut gap; the following coefficientwise estimate is stronger.
+
+For the exact affine coordinate $t=(2y-1-L)/(L-1)$ define
 \[
- z=\frac{y-x^2}{1-x^2},\qquad q=1-\sqrt{(1-x)/L}.
+ a(x)=\arsinh\sqrt{\frac{1-x^2}{L-1}},\qquad
+ q_x=e^{-2a(x)} .
 \]
-Then $1\le z\le ((1+q)/(1-q))^2$. Write $z=(1+2q\cos\theta+q^2)/(1-q)^2$. Taking real parts in the logarithmic series gives
+The nonconstant Chebyshev coefficients of $\log(y-x^2)$ are
+$2(-1)^{j+1}q_x^j/j$. After integration the absolute nonconstant
+coefficients of $H_1(y)$ are therefore
 \[
- \log z=-2\log(1-q)+2\sum_{j\ge1}(-1)^{j+1}\frac{q^j}{j}\cos(j\theta).
+ A_j=\frac1j\int_0^1q_x^j\,dx.
 \]
-The terms with $j<d$ are polynomial in $y$ of degree less than $d$. The remaining tail has absolute value at most $2q^d/[d(1-q)]$. Since the scalar shift $\log(1-x^2)$ cancels as well, \eqref{eq:poly} yields
+The constant coefficient is integrable; the following summable bounds justify
+termwise integration by absolute convergence. Let $\tilde q_x\in(0,1)$
+solve $(1-x)=(L-1)(1-\tilde q_x)^2/(4\tilde q_x)$. Because
+$1-x^2\ge1-x$, we have $q_x\le\tilde q_x$. Substitution
+$x=1-(L-1)(q+q^{-1}-2)/4$ and extension of the positive integral
+down to $q=0$ give, for $j\ge2$,
 \[
- \left|\tfrac12\Delta\sum_i\log(y_i-x^2)\right|
- \le \frac{2|A|q^d}{d(1-q)}
- =\frac{d}{dx}\left(\frac{4|A|L q^{d+1}}{d(d+1)}\right).
+ \int_0^1q_x^j\,dx\le\frac{L-1}{4}\int_0^1(q^{j-2}-q^j)\,dq
+ =\frac{L-1}{2(j^2-1)}.
 \]
-Integrating and dividing by $N=2|A|$ proves the upper bound. If desired, choose instead the root $q\in(0,1)$ of $(1-x)=(L-1)(1-q)^2/(4q)$. Then $z\le1+(L-1)/(1-x)$, which is precisely the new upper endpoint. Substituting and extending the resulting positive integral to $0<q<1$ gives the sharper bound
+By \eqref{eq:poly}, truncation below degree $d$ cancels in the
+matched sums. Each list has $N/2$ entries and $|T_j(t)|\le1$; hence
 \[
- V_k(L)\le\frac{L-1}{4d}\left(\frac{1}{d-1}+\frac1d\right),\qquad d\ge2.
+ V_k(L)\le\sum_{j\ge d}A_j
+ \le\frac{L-1}{2}\sum_{j\ge d}\frac1{j(j^2-1)}
+ =\frac{L-1}{4d(d-1)} .
 \]
+The last sum telescopes using
+$1/[j(j^2-1)]=1/[2j(j-1)]-1/[2j(j+1)]$.
+For any cut of a pure pair, the two complementary reductions have the same nonzero density spectra, and thus the same entropies within each state. We may apply the same matched-list argument to the smaller side. Consequently the unnormalized gap on an arbitrary cut is at most $2\min(|A|,N-|A|)(L-1)/(4d(d-1))$. In particular the balanced normalization used in Theorem~\ref{t:spec} is the largest possible prefactor in this estimate.
+
+For a still sharper leading coefficient, fix $L$ and split the exact
+integral at $x=1/2$. The lower half is exponentially small in $j$.
+On the upper half set $u=2ja(x)$, so that
+$x=\sqrt{1-(L-1)\sinh^2(u/(2j))}$ and
+\[
+ j^2\left|\frac{dx}{du}\right|=
+ \frac{(L-1)j\sinh(u/(2j))\cosh(u/(2j))}{2x}
+ \longrightarrow \frac{(L-1)u}{4}.
+\]
+On the substituted domain $x\ge1/2$, this expression is bounded by
+$C_Lu$ uniformly in $j$ because $u/(2j)=a(x)$ is bounded.
+Extend by zero outside the domain and apply dominated convergence against
+$e^{-u}$ to obtain $j^2\int_0^1q_x^j dx\to(L-1)/4$.
+Since $\sum_{j\ge d}j^{-3}\sim 1/(2d^2)$, the claimed limiting
+upper coefficient follows. Neither this coefficient nor the exponent
+is asserted optimal for Gaussian pairs.
 
 \section{A folded cube beats the ring}
 Let $c=L-1$, $n\ge2k+4$ and $c\le n^2$. Use the $2n$-bit cube, ignoring the last bit so that two identical copies are present. Write $T_i$ for flipping bit $i$ and put
@@ -326,7 +358,7 @@ For $0<x<1$, put $a=1-x^2$ and $\rho=(\sqrt{a+c}-\sqrt a)/(\sqrt{a+c}+\sqrt a)$.
  \tfrac12\log(y(\theta)-x^2)
  =-\sum_{\ell\ge1}\frac{\rho^\ell}{\ell}\cos(\ell\theta)+\mathrm{constant}.
 \]
-The signed average of each cosine is nonnegative by the Fourier coefficients of $F_d$. For frequencies $\ell=2d+h$, $|h|<d$, it is $1-|h|/d$. On the final interval $1-c/(128d^2)\le x<1$ and for $d$ large, $1-\rho\le1/(4d)$, so $\rho^\ell\ge1/4$ for $\ell\le3d$. Keeping just this frequency band gives a signed average of magnitude at least $d/(12d)=1/12$ throughout that interval. Integrating without cancellation and doubling gives a gap of at least $c/(768d^2)$.
+The signed average of each cosine is nonnegative by the Fourier coefficients of $F_d$. For frequencies $\ell=2d+h$, $|h|<d$, it is $1-|h|/d$. For $128d^2>c$, the final interval $1-c/(128d^2)\le x<1$ lies in $(0,1)$. Throughout it, $a=1-x^2\le c/(64d^2)$, and hence $1-\rho\le2\sqrt{a/c}\le1/(4d)$. Bernoulli\'s inequality gives $\rho^\ell\ge1-\ell/(4d)\ge1/4$ for $\ell\le3d$. Keeping just this frequency band gives a signed average of magnitude at least $d/(12d)=1/12$ throughout that interval. Integrating without cancellation and doubling gives a gap of at least $c/(768d^2)$.
 \end{proof}
 
 The weights in Proposition~\ref{p:mom} describe a relaxed problem. The argument supplies no pair of Gaussian states whose overlapping marginal spectra agree. Conversely, Proposition~\ref{p:extreme} places no restriction on a general Gaussian pair. The precise open question is whether the extra compatibility imposed by all overlapping subsets improves the $k^{-2}$ bound. The energy-only construction evades this issue through unbounded collective modes.
@@ -356,25 +388,26 @@ Complete basis with signed involution, selection of its tensor pairs and the req
 The one-coordinate filtration, product sparsity and diagonal moments. The signed restrictions give equality of local squared modes including multiplicities.\\[3pt]
 \raggedright\texttt{sector\_gap}, \texttt{shear\_leakage\_gap} &
 Entropy lower bound after compression, from the bounds on the two sign sectors.\\[3pt]
-\raggedright\texttt{thermal\_matched\_bound}, \texttt{local\_to\_global\_von} &
-The upper bound for matched lists, including vacuum modes, and its specialization to positive definite real precision matrices.\\[3pt]
+\raggedright\texttt{thermal\_matched\_improved}, \texttt{local\_to\_global\_von\_improved} &
+The improved finite coefficientwise upper bound for matched lists, including vacuum modes, and its specialization to positive definite real precision matrices.\\[3pt]
 \raggedright\texttt{folded\_witness} &
 The signed matrices, agreement on all small sets, ceiling on every cut and the $n^{-5/2}$ lower estimate.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The operator interpretation of Gaussian covariances and thermal spectra is an external input. The copying and connection step for arbitrary $E$, the explicit size estimate and the final local-unitary interpretation of Theorem~\ref{t:energy} are paper arguments. For Theorem~\ref{t:spec}, the passage from arbitrary Gaussian covariance matrices to the matched lists, the optional sharper upper constant and both propositions in Section~\ref{sec:obstruction} are on paper. The archive contains the precise statements, source and verification logs, including the earlier supporting modules from \cite{prior}.
+The operator interpretation of Gaussian covariances and thermal spectra is an external input. The copying and connection step for arbitrary $E$, the explicit size estimate and the final local-unitary interpretation of Theorem~\ref{t:energy} are paper arguments. For Theorem~\ref{t:spec}, the passage from arbitrary Gaussian covariance matrices to the matched lists, the sharper asymptotic leading coefficient and both propositions in Section~\ref{sec:obstruction} are on paper. The archive contains the precise statements, source and verification logs, including the earlier supporting modules from \cite{prior}.
 
 \paragraph{Checks on small instances.}
 The included Python script verifies fixed-space parity on 600 products of reflections and finds exact common signs for all 2,080 singletons and pairs of a 64-site doubled folded cube. At $c=1$ and $m=2048$ the binomial expression \eqref{eq:walsh} multiplied by $m^{5/2}$ is $0.680931$, compared with $0.680242$ in the limit. The script also tests the discrete cosine cancellations in Proposition~\ref{p:mom}. It does not attempt to store the large tensor construction.
 
 \paragraph{Status.}
-Research draft. The results have not been peer reviewed. Priority remains open. OpenAI Codex assisted with the mathematics, formalization, numerical checks and writing.
+Unrefereed preprint, revised 24 December 2026. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement.
 
+\clearpage
 \begin{thebibliography}{9}\small
 \bibitem{prior} A. R. Motavalli,
-\href{https://doi.org/10.5281/zenodo.25517028}{How much Gaussian entanglement can local spectra miss?}, Zenodo preprint (2026).
+\href{https://github.com/alirezmota-zo/hidden-gaussian-entanglement}{How much Gaussian entanglement can local spectra miss?}, GitHub preprint (2026).
 \bibitem{graph} N. C. Menicucci, S. T. Flammia and P. van Loock,
 Graphical calculus for Gaussian pure states, \arxiv{1007.0725}.
 \bibitem{review} C. Weedbrook et al., Gaussian quantum information, \arxiv{1110.3234}.

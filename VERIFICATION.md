@@ -1,0 +1,5 @@
+# Verification boundary
+
+All 47 exact source modules (42 original and five additive) compiled strictly and passed individual native leanchecker replays in a fresh isolated source-only build using pinned Lean 4.34.1 and Mathlib. The new matched-list thermal coefficient bound and its real positive-definite precision matrix specialization are actual Lean theorems; principal printed declarations use only propext, Classical.choice and Quot.sound. The operator realization, arbitrary quantum Gaussian spectrum-to-list reduction, arbitrary-energy extension and sharp asymptotic leading coefficient are written arguments. The two restricted Section 8 exponents are also written. No new universal exponent or optimality claim is made. Original public source tree, checks and receipts remain unchanged; the current ZIP contains both the original and additive exact sources and receipts. See Section 9.
+
+AI-assisted iterative mathematical review concluded with no further substantive edits recommended for the exact revised PDF; it is not proof of novelty or independent human peer review.
