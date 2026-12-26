@@ -25,8 +25,8 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={Gaussian states, entanglement, margi
 \widowpenalty=10000
 \raggedbottom
 \title{\vspace{-2.2em}Bounded energy does not make\\local spectra sufficient}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 
@@ -70,7 +70,7 @@ For $n=2k+4$ and $L-1\le n^2$,
 \]
 The upper bound holds for every $L>1$ and $k\ge2$. Moreover, for every fixed $L>1$, $\limsup_{k\to\infty}d^2V_k(L)\le (L-1)/8$. For fixed $L$, the lower bound rules out a universal $O_L(k^{-3})$ rate.
 \end{theorem}
-The signed ring in \cite{prior} gives a von Neumann gap of order $k^{-3}$ and a sharp rate for R\'enyi-2 under the spectral ceiling. The new lower example uses a cube. A central binomial atom has mass of order $n^{-1/2}$, whereas a single ring frequency has mass of order $n^{-1}$.
+The signed ring in \cite{prior} gives a von Neumann gap of order $k^{-3}$ and a sharp rate for R\'enyi-2 under the spectral ceiling. The lower-bound example uses a cube. A central binomial atom has mass of order $n^{-1/2}$, whereas a single ring frequency has mass of order $n^{-1}$.
 
 \section{Encoding a matrix in a pure state}
 Use a real symmetric matrix $B$ with zero diagonal. Apply $\exp(\mathrm i x^\top B x/2)$ to the vacuum as in the Gaussian graph description \cite{graph,review}. This sends $p$ to $p+Bx$ in the Heisenberg picture. Its covariance and occupation are
@@ -402,7 +402,9 @@ The operator interpretation of Gaussian covariances and thermal spectra is an ex
 The included Python script verifies fixed-space parity on 600 products of reflections and finds exact common signs for all 2,080 singletons and pairs of a 64-site doubled folded cube. At $c=1$ and $m=2048$ the binomial expression \eqref{eq:walsh} multiplied by $m^{5/2}$ is $0.680931$, compared with $0.680242$ in the limit. The script also tests the discrete cosine cancellations in Proposition~\ref{p:mom}. It does not attempt to store the large tensor construction.
 
 \paragraph{Status.}
-Unrefereed preprint, revised 24 December 2026. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement.
+Unrefereed preprint, revised 26 December 2026. The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement.
 
 \clearpage
 \begin{thebibliography}{9}\small
